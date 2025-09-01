@@ -1,0 +1,173 @@
+Got it — here’s the complete step-by-step in one message, ready to give to Replit or follow yourself:
+
+
+---
+
+🟢 Full Deployment Guide for MC5 Stats Website + Discord Bot
+
+
+---
+
+Step 0: Project Structure
+
+Your folder should look like this:
+
+mc5-stats-website/
+ ├─ public/
+ │   └─ index.html          # Frontend
+ ├─ server.js               # Backend API
+ ├─ discord-bot.js          # Discord bot
+ ├─ netlify.toml            # Netlify config
+ ├─ railway.json            # Railway config (backend/bot)
+ ├─ package.json            # Node.js dependencies
+ ├─ .env.example            # Secrets template
+ ├─ README-DEPLOYMENT.md
+
+
+---
+
+Step 1: Prepare .env
+
+1. Copy .env.example → .env:
+
+
+
+cp .env.example .env
+
+2. Edit .env with your values:
+
+
+
+# Server
+NODE_ENV=production
+PORT=10000
+
+# MC5 API (optional if you don’t have a key)
+MC5_API_KEY=
+MC5_API_BASE_URL=https://eur-janus.gameloft.com
+ENABLE_MOCK_DATA=true  # use fake/test data if no API key
+
+# Discord bot
+DISCORD_BOT_TOKEN=your_new_discord_bot_token  # reset token if leaked
+DISCORD_CLIENT_ID=your_discord_client_id
+DISCORD_CLIENT_SECRET=your_discord_client_secret
+DISCORD_WEBHOOK_URL=https://your-bot-host/webhook/verify
+
+# Security
+SESSION_SECRET=random_32_char_string
+SECRET_KEY=random_string
+
+# Rate limiting & debugging (leave defaults)
+RATE_LIMIT_REQUESTS=100
+RATE_LIMIT_WINDOW=3600000
+DEBUG_LEVEL=info
+
+> Important: Never commit .env to GitHub; secrets stay local or in Netlify/Railway environment variables.
+
+
+
+
+---
+
+Step 2: Push to GitHub
+
+1. Create repo mc5-stats-website.
+
+
+2. Push files:
+
+
+
+git init
+git add .
+git commit -m "Initial commit - MC5 stats website"
+git branch -M main
+git remote add origin https://github.com/YOURUSERNAME/mc5-stats-website.git
+git push -u origin main
+
+
+---
+
+Step 3: Deploy Frontend (Netlify)
+
+1. Go to Netlify → log in → New site → Import from Git → select repo.
+
+
+2. Build command: leave empty if pure HTML; Publish directory: public.
+
+
+3. Deploy → site is live at https://your-site.netlify.app.
+
+
+4. Optional: connect custom domain (mc5stats.com) later.
+
+
+
+
+---
+
+Step 4: Deploy Backend & Discord Bot (Railway)
+
+1. Go to Railway → New Project → Deploy from GitHub → select repo.
+
+
+2. Add Environment Variables (from .env):
+
+DISCORD_BOT_TOKEN, DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET, SESSION_SECRET, SECRET_KEY
+
+
+3. Start commands:
+
+Backend API: node server.js
+
+Discord bot: node discord-bot.js
+
+
+
+4. Railway gives you URLs:
+
+Backend API: https://mc5-backend.up.railway.app
+
+Discord bot stays connected 24/7.
+
+
+
+
+
+---
+
+Step 5: Connect Frontend to Backend
+
+1. In public/index.html or related JS:
+
+
+
+fetch("https://mc5-backend.up.railway.app/api/stats?player=USERNAME")
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+2. If using mock data (ENABLE_MOCK_DATA=true), you can skip this.
+
+
+
+
+---
+
+Step 6: Final Notes
+
+All sensitive info stays in .env or Railway/Netlify variables.
+
+Users cannot see your API keys in the browser.
+
+Discord bot manages verification and communicates via webhook.
+
+You can later add real MC5 API keys to get live stats.
+
+
+
+---
+
+If you want, I can also write the exact .env template with placeholders ready for Replit, so you just paste it and deploy everything safely.
+
+Do you want me to do that?
+

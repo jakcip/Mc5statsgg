@@ -1,0 +1,19 @@
+{
+  "deploy": {
+    "startCommand": "node server.js",
+    "healthcheckPath": "/api/health"
+  },
+  "build": {
+    "buildCommand": "npm install"
+  },
+  "environments": {
+    "production": {
+      "variables": {
+        "NODE_ENV": "production",
+        "PORT": "$PORT"
+      }
+    }
+  },
+  "restart": "always",
+  "region": "us-west1"
+}

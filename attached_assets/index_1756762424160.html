@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>MC5 Player Intel - Professional Gaming Analytics</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+/* Professional Dark Theme */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f0f1f 0%, #1a1a2e 100%);
+    color: #e0e0e0;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+/* Verification Page */
+.verification-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.verification-card {
+    background: rgba(26, 26, 46, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+}
+
+.verification-title {
+    background: linear-gradient(45deg, #00d4ff, #5a67d8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+/* Main App Container */
+.main-app {
+    display: none;
+}
+
+/* Modern Card Styling */
+.modern-card {
+    background: rgba(26, 26, 46, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    margin-bottom: 20px;
+}
+
+.card-header-modern {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    padding: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Button Styles */
+.btn-modern {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 25px;
+    padding: 12px 25px;
+    color: white;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-success-modern {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.btn-danger-modern {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+/* Form Controls */
+.form-control-modern {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    color: #e0e0e0;
+    padding: 12px 16px;
+}
+
+.form-control-modern:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: #667eea;
+    color: #e0e0e0;
+    box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25);
+}
+
+/* Stats Display */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.stat-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-5px);
+}
+
+.stat-label {
+    color: #00d4ff;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.stat-value {
+    color: #e0e0e0;
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* Weapons List */
+.weapons-container {
+    max-height: 400px;
+    overflow-y: auto;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 15px;
+}
+
+.weapon-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    margin: 5px 0;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    border-left: 4px solid #00d4ff;
+}
+
+.weapon-name {
+    font-weight: bold;
+    color: #00d4ff;
+}
+
+.weapon-stats {
+    font-size: 14px;
+    color: #888;
+}
+
+/* Discord Integration */
+.discord-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    background: rgba(88, 101, 242, 0.1);
+    border: 1px solid rgba(88, 101, 242, 0.3);
+    border-radius: 25px;
+    margin: 15px 0;
+}
+
+.discord-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .verification-card {
+        padding: 30px 20px;
+        margin: 20px;
+    }
+    
+    .verification-title {
+        font-size: 2rem;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
+
+/* Loading Animation */
+.loading-spinner {
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    border-left: 4px solid #00d4ff;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Status Messages */
+.status-success {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+.status-error {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+    </style>
+</head>
+<body>
+    <!-- Discord Verification Section -->
+    <div id="verification-section" class="verification-container">
+        <div class="verification-card">
+            <div class="verification-title">
+                <i class="fab fa-discord"></i> MC5 Player Intel
+            </div>
+            <p class="mb-4">Professional Gaming Analytics Platform</p>
+            
+            <div id="verification-form">
+                <div class="mb-3">
+                    <label class="form-label">Discord Username:</label>
+                    <input type="text" class="form-control form-control-modern" id="discord-username" placeholder="Enter your Discord username" required>
+                </div>
+                <button class="btn btn-modern w-100" onclick="requestVerification()">
+                    <i class="fas fa-shield-alt"></i> Request Verification
+                </button>
+            </div>
+            
+            <div id="verification-code-section" style="display: none;">
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i>
+                    Join our Discord server and use this code:
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Verification Code:</label>
+                    <input type="text" class="form-control form-control-modern" id="verification-code" readonly>
+                </div>
+                <p class="small">Use command: <code>!verify YOUR_CODE</code> in Discord</p>
+                <button class="btn btn-success-modern w-100" onclick="checkVerification()">
+                    <i class="fas fa-check"></i> Check Verification Status
+                </button>
+            </div>
+            
+            <div id="status-message"></div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="main-app" class="main-app">
+        <div class="container-fluid p-3">
+            <!-- Header -->
+            <div class="modern-card">
+                <div class="card-header-modern">
+                    <i class="fas fa-chart-line"></i> MC5 Professional Gaming Analytics
+                    <div class="discord-status" id="user-status">
+                        <i class="fab fa-discord"></i>
+                        <span id="user-info">Loading...</span>
+                        <button class="btn btn-sm btn-outline-light" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <div class="mb-3">
+                        <button class="btn btn-modern" onclick="generateToken()">
+                            <i class="fas fa-key"></i> Generate Access Token
+                        </button>
+                        <button class="btn btn-success-modern ms-2" onclick="loadLeaderboard()">
+                            <i class="fas fa-download"></i> Load Leaderboard
+                        </button>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-8">
+                            <input type="text" class="form-control form-control-modern" id="dogtag-search" placeholder="Enter player dogtag to search">
+                        </div>
+                        <div class="col-md-4">
+                            <button class="btn btn-modern w-100" onclick="searchPlayer()">
+                                <i class="fas fa-search"></i> Search Player
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Platform Selector -->
+            <div class="modern-card">
+                <div class="p-3">
+                    <label class="form-label">Select Platform:</label>
+                    <select class="form-control form-control-modern" id="platform-selector" onchange="updatePlatform()">
+                        <option value="windows">Windows</option>
+                        <option value="android">Android</option>
+                        <option value="ios">iOS</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Player Stats Display -->
+            <div id="player-stats" class="modern-card" style="display: none;">
+                <div class="card-header-modern">
+                    <i class="fas fa-user"></i> Player Statistics
+                </div>
+                <div class="p-4">
+                    <div id="player-info" class="stats-grid">
+                        <!-- Player info will be inserted here -->
+                    </div>
+                    
+                    <h5 class="mt-4 mb-3" style="color: #00d4ff;">
+                        <i class="fas fa-crosshairs"></i> Weapons Statistics
+                    </h5>
+                    <div id="weapons-list" class="weapons-container">
+                        <!-- Weapons will be listed here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leaderboard -->
+            <div id="leaderboard-section" class="modern-card" style="display: none;">
+                <div class="card-header-modern">
+                    <i class="fas fa-trophy"></i> MC5 Leaderboard (<span id="player-count">0</span> players)
+                </div>
+                <div class="p-0">
+                    <div class="table-responsive">
+                        <table class="table table-dark table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Player</th>
+                                    <th>Level</th>
+                                    <th>K/D</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leaderboard-body">
+                                <!-- Leaderboard data will be inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Global Variables
+        let currentUser = null;
+        let accessToken = null;
+        let currentPlatform = 'windows';
+        let verificationCode = null;
+        let players = [];
+
+        // Weapon Translation Dictionary
+        const WEAPON_TRANSLATE = {
+            "AR11": "red34", "AR71": "grinder", "SR26": "Imp-s", "SR31": "bsw77",
+            "SMG71": "WHISPER", "SG41": "LSG-2SB", "SG31": "DBS 4", "AR26": "KOG V",
+            "AR31": "PR39", "SG71": "BUCKSHOT", "SG08": "SERING", "SMG31": "BRAMSON",
+            "SMG04": "BOSK", "SMG26": "fs80", "SR41": "DREAD EYE", "SR71": "VICE",
+            "LMG71": "R.C.F.-08", "LMG41": "OR-HE", "LMG31": "Hauzzer 45",
+            "LMG26": "SHRED-4", "LMG25": "QKR-89"
+        };
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', function() {
+            checkExistingSession();
+        });
+
+        // Session Management
+        function checkExistingSession() {
+            const savedUser = getCookie('mc5_user');
+            const savedIP = getCookie('mc5_user_ip');
+            const currentIP = getUserIP();
+            
+            if (savedUser && savedIP) {
+                // Check if IP matches
+                if (savedIP === currentIP) {
+                    currentUser = JSON.parse(savedUser);
+                    showMainApp();
+                } else {
+                    // IP changed, require re-verification
+                    clearSession();
+                    showVerification();
+                }
+            } else {
+                showVerification();
+            }
+        }
+
+        function saveSession(user) {
+            setCookie('mc5_user', JSON.stringify(user), 30); // 30 days
+            setCookie('mc5_user_ip', getUserIP(), 30);
+            setCookie('mc5_last_login', new Date().toISOString(), 30);
+        }
+
+        function clearSession() {
+            deleteCookie('mc5_user');
+            deleteCookie('mc5_user_ip');
+            deleteCookie('mc5_last_login');
+            currentUser = null;
+        }
+
+        // Cookie Management
+        function setCookie(name, value, days) {
+            const expires = new Date();
+            expires.setTime(expires.getTime() + (days * 24 * 60 * 60 * 1000));
+            document.cookie = `${name}=${value};expires=${expires.toUTCString()};path=/;secure;samesite=strict`;
+        }
+
+        function getCookie(name) {
+            const nameEQ = name + "=";
+            const ca = document.cookie.split(';');
+            for (let i = 0; i < ca.length; i++) {
+                let c = ca[i];
+                while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+                if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+            }
+            return null;
+        }
+
+        function deleteCookie(name) {
+            document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
+        }
+
+        // Get User IP (simplified - in production use proper IP detection)
+        function getUserIP() {
+            return localStorage.getItem('user_fingerprint') || generateFingerprint();
+        }
+
+        function generateFingerprint() {
+            const fingerprint = btoa(navigator.userAgent + navigator.language + screen.width + screen.height + new Date().getTimezoneOffset()).slice(0, 16);
+            localStorage.setItem('user_fingerprint', fingerprint);
+            return fingerprint;
+        }
+
+        // Discord Verification
+        async function requestVerification() {
+            const username = document.getElementById('discord-username').value.trim();
+            if (!username) {
+                showMessage('Please enter your Discord username', 'error');
+                return;
+            }
+
+            // Check if user already verified
+            const existingUser = getCookie('mc5_user');
+            if (existingUser) {
+                const user = JSON.parse(existingUser);
+                if (user.discord_username === username) {
+                    showMessage('You are already verified!', 'error');
+                    return;
+                }
+            }
+
+            // Generate verification code
+            verificationCode = generateVerificationCode();
+            
+            // Show verification code section
+            document.getElementById('verification-form').style.display = 'none';
+            document.getElementById('verification-code-section').style.display = 'block';
+            document.getElementById('verification-code').value = verificationCode;
+            
+            showMessage(`Join Discord and use: !verify ${verificationCode}`, 'success');
+            
+            // Store pending verification
+            localStorage.setItem('pending_verification', JSON.stringify({
+                username: username,
+                code: verificationCode,
+                timestamp: Date.now()
+            }));
+        }
+
+        function generateVerificationCode() {
+            return Math.random().toString(36).substr(2, 8).toUpperCase();
+        }
+
+        async function checkVerification() {
+            const pending = localStorage.getItem('pending_verification');
+            if (!pending) {
+                showMessage('No pending verification found', 'error');
+                return;
+            }
+
+            const verifyData = JSON.parse(pending);
+            
+            // Simulate Discord bot verification check
+            // In real implementation, this would check with Discord bot
+            const isVerified = simulateDiscordVerification(verifyData.code);
+            
+            if (isVerified) {
+                const user = {
+                    discord_username: verifyData.username,
+                    discord_id: 'simulated_id_' + Date.now(),
+                    verification_date: new Date().toISOString(),
+                    user_ip: getUserIP()
+                };
+                
+                currentUser = user;
+                saveSession(user);
+                localStorage.removeItem('pending_verification');
+                
+                showMessage('Successfully verified! Welcome!', 'success');
+                setTimeout(() => showMainApp(), 2000);
+            } else {
+                showMessage('Verification not found. Please use the command in Discord first.', 'error');
+            }
+        }
+
+        function simulateDiscordVerification(code) {
+            // In real implementation, this would make API call to Discord bot
+            // For demo, we'll simulate successful verification after 5 seconds
+            const pending = localStorage.getItem('verification_timer');
+            const now = Date.now();
+            
+            if (!pending) {
+                localStorage.setItem('verification_timer', now.toString());
+                return false;
+            }
+            
+            const startTime = parseInt(pending);
+            if (now - startTime > 5000) { // 5 seconds delay simulation
+                localStorage.removeItem('verification_timer');
+                return true;
+            }
+            
+            return false;
+        }
+
+        // UI Management
+        function showVerification() {
+            document.getElementById('verification-section').style.display = 'flex';
+            document.getElementById('main-app').style.display = 'none';
+        }
+
+        function showMainApp() {
+            document.getElementById('verification-section').style.display = 'none';
+            document.getElementById('main-app').style.display = 'block';
+            
+            if (currentUser) {
+                document.getElementById('user-info').textContent = `Welcome, ${currentUser.discord_username}`;
+            }
+        }
+
+        function logout() {
+            clearSession();
+            showVerification();
+            showMessage('Logged out successfully', 'success');
+        }
+
+        function showMessage(message, type) {
+            const statusEl = document.getElementById('status-message');
+            statusEl.innerHTML = `<div class="status-${type}"><i class="fas fa-${type === 'success' ? 'check' : 'exclamation'}-circle"></i> ${message}</div>`;
+            setTimeout(() => statusEl.innerHTML = '', 5000);
+        }
+
+        // Platform Management
+        function updatePlatform() {
+            currentPlatform = document.getElementById('platform-selector').value;
+            // Clear current stats when platform changes
+            document.getElementById('player-stats').style.display = 'none';
+            showMessage(`Platform switched to ${currentPlatform}`, 'success');
+        }
+
+        // Token Generation
+        async function generateToken() {
+            try {
+                // Simulate token generation
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                accessToken = 'token_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                showMessage('Access token generated successfully!', 'success');
+            } catch (error) {
+                showMessage('Failed to generate token', 'error');
+            }
+        }
+
+        // Player Search with Fixed Stats Display
+        async function searchPlayer() {
+            const dogtag = document.getElementById('dogtag-search').value.trim();
+            if (!dogtag) {
+                showMessage('Please enter a dogtag', 'error');
+                return;
+            }
+
+            if (!accessToken) {
+                showMessage('Please generate an access token first', 'error');
+                return;
+            }
+
+            try {
+                // Use current platform for search
+                const response = await fetch('/api/search', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        dogtag: dogtag,
+                        platform: currentPlatform
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Player not found');
+                }
+
+                const data = await response.json();
+                displayPlayerStats(data);
+                showMessage(`Player found on ${currentPlatform}!`, 'success');
+            } catch (error) {
+                showMessage(`Failed to find player on ${currentPlatform}: ${error.message}`, 'error');
+            }
+        }
+
+        // Enhanced Stats Display with All Weapons
+        function displayPlayerStats(data) {
+            const playerInfo = document.getElementById('player-info');
+            const weaponsList = document.getElementById('weapons-list');
+            
+            if (data.profile && data.profile._game_save) {
+                const gameData = data.profile._game_save;
+                const kd = gameData.deaths > 0 ? (gameData.kills / gameData.deaths).toFixed(2) : gameData.kills;
+                
+                // Display basic stats
+                playerInfo.innerHTML = `
+                    <div class="stat-item">
+                        <div class="stat-label">Player Name</div>
+                        <div class="stat-value">${gameData.alias}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Platform</div>
+                        <div class="stat-value">${currentPlatform.toUpperCase()}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Dogtag</div>
+                        <div class="stat-value">${data.dogtag}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Level</div>
+                        <div class="stat-value">${gameData.level || 'N/A'}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Total Kills</div>
+                        <div class="stat-value">${gameData.kills || 0}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Total Deaths</div>
+                        <div class="stat-value">${gameData.deaths || 0}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">K/D Ratio</div>
+                        <div class="stat-value">${kd}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Last Played</div>
+                        <div class="stat-value">${data.last_played || 'Unknown'}</div>
+                    </div>
+                `;
+                
+                // Display all weapons with kills
+                const weapons = gameData.inventory?.weapons || {};
+                let weaponsHtml = '';
+                
+                Object.keys(weapons).forEach(weaponCode => {
+                    const weapon = weapons[weaponCode];
+                    if (weapon.kills && weapon.kills > 0) {
+                        const translatedName = translateWeapon(weaponCode);
+                        const accuracy = weapon.shots > 0 ? ((weapon.kills / weapon.shots) * 100).toFixed(1) : '0';
+                        
+                        weaponsHtml += `
+                            <div class="weapon-item">
+                                <div>
+                                    <div class="weapon-name">${translatedName}</div>
+                                    <div class="weapon-stats">
+                                        Kills: ${weapon.kills} | Shots: ${weapon.shots || 0} | Accuracy: ${accuracy}%
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    <span class="badge bg-primary">${weapon.kills} kills</span>
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+                
+                if (weaponsHtml === '') {
+                    weaponsHtml = '<div class="text-center text-muted">No weapon statistics available</div>';
+                }
+                
+                weaponsList.innerHTML = weaponsHtml;
+                document.getElementById('player-stats').style.display = 'block';
+            }
+        }
+
+        function translateWeapon(weaponCode) {
+            if (!weaponCode) return "";
+            const parts = weaponCode.split("_");
+            let prefix = "";
+            
+            if (parts.length > 1) {
+                const variant = parts[parts.length - 1].toUpperCase();
+                if (["GOLD", "LAVA", "JADE", "PLATINUM", "FOREST", "FROZEN", "IMPERIAL"].includes(variant)) {
+                    prefix = `${variant}-`;
+                }
+            }
+            
+            const baseName = WEAPON_TRANSLATE[parts[0]] || parts[0];
+            return `${prefix}${baseName}`;
+        }
+
+        // Leaderboard
+        async function loadLeaderboard() {
+            if (!accessToken) {
+                showMessage('Please generate an access token first', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/leaderboard');
+                const data = await response.json();
+                
+                if (data.players) {
+                    players = data.players;
+                    displayLeaderboard();
+                    showMessage(`Loaded ${players.length} players from leaderboard!`, 'success');
+                }
+            } catch (error) {
+                showMessage('Failed to load leaderboard', 'error');
+            }
+        }
+
+        function displayLeaderboard() {
+            const tbody = document.getElementById('leaderboard-body');
+            let html = '';
+            
+            players.forEach(player => {
+                html += `
+                    <tr>
+                        <td>#${player.rank}</td>
+                        <td>${player.alias}</td>
+                        <td>${player.level}</td>
+                        <td>${player.kd_ratio}</td>
+                        <td>
+                            <button class="btn btn-sm btn-modern" onclick="quickView('${player.dogtag}')">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            tbody.innerHTML = html;
+            document.getElementById('player-count').textContent = players.length;
+            document.getElementById('leaderboard-section').style.display = 'block';
+        }
+
+        function quickView(dogtag) {
+            document.getElementById('dogtag-search').value = dogtag;
+            searchPlayer();
+        }
+    </script>
+</body>
+</html>

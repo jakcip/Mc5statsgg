@@ -1,0 +1,40 @@
+# MC5 Player Intel - Environment Variables
+# Copy this file to .env and fill in your actual values
+
+# Server Configuration
+NODE_ENV=production
+PORT=10000
+
+# MC5 API Configuration (replace with real API endpoints)
+MC5_API_KEY=your_actual_mc5_api_key_here
+MC5_API_BASE_URL=https://eur-janus.gameloft.com
+
+# Discord Bot Configuration (for separate Discord bot hosting on Railway/Heroku)
+DISCORD_BOT_TOKEN=your_discord_bot_token_here
+DISCORD_WEBHOOK_URL=https://your-discord-bot.railway.app/webhook/verify
+DISCORD_CLIENT_ID=your_discord_application_client_id
+DISCORD_CLIENT_SECRET=your_discord_application_client_secret
+
+# Session Security
+SESSION_SECRET=your_super_secret_session_key_here_min_32_chars
+SECRET_KEY=auto_generated_secret
+
+# Rate Limiting Configuration
+RATE_LIMIT_REQUESTS=100
+RATE_LIMIT_WINDOW=3600000
+
+# Database Configuration (optional - for persistent storage)
+DATABASE_URL=postgresql://username:password@host:port/database
+
+# Custom Domain Configuration
+CUSTOM_DOMAIN=mc5stats.com
+NETLIFY_URL=https://your-app.netlify.app
+RAILWAY_URL=https://your-app.railway.app
+
+# Security Headers (optional overrides)
+CSP_POLICY=default-src 'self'; script-src 'self' 'unsafe-inline' cdn.jsdelivr.net cdnjs.cloudflare.com
+
+# Development/Testing Flags
+ENABLE_MOCK_DATA=true
+ENABLE_DEV_MODE=false
+DEBUG_LEVEL=info
